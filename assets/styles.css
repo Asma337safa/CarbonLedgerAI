@@ -369,6 +369,285 @@ html, body, [class*="css"] {
 }
 
 
+/* ---------------------------------------------------- Barre supérieure */
+/* Le header natif de Streamlit est vide (barre d'outils déjà masquée) : on
+   laisse son bouton de repli utilisable mais on ne bloque plus les clics. */
+header[data-testid="stHeader"] {
+  background: transparent;
+  pointer-events: none;
+}
+
+header[data-testid="stHeader"] > * {
+  pointer-events: auto;
+}
+
+/* Décalage du contenu pour que la barre fixe ne recouvre jamais les titres.
+   Appliqué uniquement quand la barre est présente (pages authentifiées). */
+[data-testid="stMainBlockContainer"]:has(.st-key-cl_topbar) {
+  padding-top: 5.9rem;
+}
+
+.st-key-cl_topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999989;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0;
+  height: 64px;
+  margin: 0;
+  padding: 0 26px 0 328px;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e2e9e8;
+}
+
+/* Sidebar repliée : le bouton d'expansion occupe le coin gauche. */
+body:has([data-testid="stExpandSidebarButton"]) .st-key-cl_topbar {
+  padding-left: 68px;
+}
+
+.st-key-cl_topbar_actions {
+  margin-left: auto;
+  gap: 0.15rem;
+  flex-wrap: nowrap;
+}
+
+.cl-topbar__crumb {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.cl-topbar__brand {
+  font-size: 0.61rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #7d8fa0;
+}
+
+.cl-topbar__sep {
+  color: #b9c5cd;
+  font-size: 0.78rem;
+  line-height: 1;
+}
+
+.cl-topbar__page {
+  font-size: 0.92rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--cl-navy);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Déclencheurs de popovers (alertes, aide, profil) */
+.st-key-cl_topbar_actions [data-testid="stPopover"] button {
+  min-height: 34px;
+  padding: 0.38rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  box-shadow: none;
+  color: #35465a;
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+.st-key-cl_topbar_actions [data-testid="stPopover"] button:hover {
+  background: #f1f5f4;
+  border-color: #e4eae8;
+  color: var(--cl-green);
+}
+
+.st-key-cl_topbar_actions [data-testid="stPopover"] button [data-testid="stIconMaterial"] {
+  font-size: 19px;
+  color: #5b6b7c;
+}
+
+.st-key-cl_topbar_actions [data-testid="stPopover"] button:hover [data-testid="stIconMaterial"] {
+  color: var(--cl-green);
+}
+
+/* Profil : pastille d'initiales + nom */
+.st-key-cl_profile {
+  gap: 0.35rem;
+  padding: 0.15rem 0.2rem;
+  border-radius: 10px;
+  transition: background 160ms ease;
+}
+
+.st-key-cl_profile:hover {
+  background: #f6f9f8;
+}
+
+.st-key-cl_profile [data-testid="stPopover"] button {
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
+}
+
+.st-key-cl_profile [data-testid="stPopover"] button p {
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.st-key-cl_profile [data-testid="stPopover"] button [data-testid="stIconMaterial"] {
+  font-size: 18px;
+  color: #8a99a8;
+}
+
+.cl-topbar__avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #e4b95f, #d9a441);
+  color: #12263f;
+  font-size: 0.66rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  flex: 0 0 auto;
+}
+
+/* En-tête du menu utilisateur */
+.cl-menu-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.1rem 0 0.4rem;
+}
+
+.cl-menu-head__avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #e4b95f, #d9a441);
+  color: #12263f;
+  font-weight: 800;
+  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.cl-menu-head__name {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--cl-navy);
+  line-height: 1.2;
+}
+
+.cl-menu-head__mail {
+  font-size: 0.71rem;
+  color: var(--cl-muted);
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cl-menu-head__role {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--cl-green);
+  margin-top: 0.12rem;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cl-menu-divider {
+  height: 1px;
+  background: #e6ecea;
+  margin: 0.1rem 0 0.45rem;
+}
+
+/* Entrées des menus déroulants (popovers) */
+[data-testid="stPopoverBody"] > div {
+  gap: 0.12rem;
+}
+
+[data-testid="stPopoverBody"] {
+  max-width: min(380px, calc(100vw - 32px)) !important;
+}
+
+/* Streamlit applique une marge négative aux blocs Markdown : on la neutralise
+   dans les menus pour éviter que le séparateur chevauche l'en-tête. */
+[data-testid="stPopoverBody"] [data-testid="stMarkdownContainer"] {
+  margin-bottom: 0 !important;
+  height: auto !important;
+}
+
+/* Quand une fenêtre modale est ouverte, le menu utilisateur ne doit pas rester
+   affiché derrière elle. */
+body:has([data-testid="stDialog"]) [data-testid="stPopoverBody"] {
+  display: none;
+}
+
+[data-testid="stPopoverBody"] .stButton > button {
+  justify-content: flex-start;
+  min-height: 36px;
+  padding: 0.4rem 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+  color: #35465a;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+[data-testid="stPopoverBody"] .stButton > button > div {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+[data-testid="stPopoverBody"] .stButton > button:hover {
+  background: #f1f5f4;
+  border-color: #e4eae8;
+  color: var(--cl-green);
+}
+
+[data-testid="stPopoverBody"] .stButton > button [data-testid="stIconMaterial"] {
+  font-size: 18px;
+  color: #7d8fa0;
+}
+
+[data-testid="stPopoverBody"] .stButton > button:hover [data-testid="stIconMaterial"] {
+  color: var(--cl-green);
+}
+
+@media (max-width: 780px) {
+  .st-key-cl_topbar {
+    padding-left: 66px;
+    padding-right: 12px;
+  }
+
+  .cl-topbar__brand,
+  .cl-topbar__sep {
+    display: none;
+  }
+
+  .cl-topbar__page {
+    font-size: 0.85rem;
+  }
+}
+
 /* ---------------------------------------------------------------- Typo */
 .cl-page-head {
   margin-bottom: 1.4rem;

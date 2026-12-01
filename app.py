@@ -23,6 +23,7 @@ st.set_page_config(
 from carbonledger.auth import SESSION_PAGE, load_context, pop_flash
 from carbonledger.components.sidebar import PAGE_KEYS, render_sidebar
 from carbonledger.components.theme import inject_theme
+from carbonledger.components.topbar import render_topbar
 from carbonledger.database.connection import healthcheck
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s — %(message)s")
@@ -47,6 +48,7 @@ if context is None:
     st.stop()
 
 render_sidebar(context)
+render_topbar(context)
 
 flash = pop_flash()
 if flash:

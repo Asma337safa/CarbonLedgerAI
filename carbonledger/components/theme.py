@@ -46,12 +46,13 @@ def kpi_card(
     if delta:
         css = "up" if delta_positive else "down"
         delta_html = f'<div class="cl-kpi__delta cl-kpi__delta--{css}">{html.escape(delta)}</div>'
-    return f"""<div class="cl-kpi cl-kpi--{tone}">
-      <div class="cl-kpi__label">{html.escape(label)}</div>
-      <div class="cl-kpi__value">{html.escape(value)}</div>
-      <div class="cl-kpi__meta">{html.escape(meta)}</div>
-      {delta_html}
-    </div>"""
+    return (
+        f'<div class="cl-kpi cl-kpi--{tone}">'
+        f'<div class="cl-kpi__label">{html.escape(label)}</div>'
+        f'<div class="cl-kpi__value">{html.escape(value)}</div>'
+        f'<div class="cl-kpi__meta">{html.escape(meta)}</div>'
+        f"{delta_html}</div>"
+    )
 
 
 def kpi_row(cards: list[dict], columns: int | None = None) -> None:
