@@ -44,9 +44,12 @@ def render_topbar(ctx: AppContext) -> None:
             </div>""",
             unsafe_allow_html=True,
         )
-        with st.container(key="cl_topbar_actions", horizontal=True, vertical_alignment="center"):
-            _render_alerts(ctx)
-            _render_help()
+        # Zones 2 et 3 : les actions (alertes, aide) restent groupées, le profil
+        # est repoussé à l'extrémité droite par la mise en page flex de la barre.
+        with st.container(key="cl_topbar_right", horizontal=True, vertical_alignment="center"):
+            with st.container(key="cl_topbar_actions", horizontal=True, vertical_alignment="center"):
+                _render_alerts(ctx)
+                _render_help()
             _render_profile(ctx)
 
 

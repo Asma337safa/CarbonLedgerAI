@@ -387,6 +387,9 @@ header[data-testid="stHeader"] > * {
   padding-top: 5.9rem;
 }
 
+/* Trois zones : fil d'Ariane à gauche, actions (alertes + aide) à droite,
+   profil à l'extrémité droite. La barre occupe toute la largeur disponible et
+   répartit l'espace avec space-between, sans marges manuelles. */
 .st-key-cl_topbar {
   position: fixed;
   top: 0;
@@ -396,14 +399,28 @@ header[data-testid="stHeader"] > * {
   display: flex;
   flex-direction: row;
   align-items: center;
+  justify-content: space-between;
   flex-wrap: nowrap;
-  gap: 0;
+  gap: 1.5rem;
   height: 64px;
   margin: 0;
-  padding: 0 26px 0 328px;
+  padding: 0 28px 0 328px;
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid #e2e9e8;
+}
+
+/* La zone du fil d'Ariane absorbe l'espace restant et peut se tronquer. */
+.st-key-cl_topbar > [data-testid="stElementContainer"]:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Le conteneur Streamlit qui porte les actions ne doit pas s'étirer : il se
+   dimensionne sur son contenu, laissant le fil d'Ariane occuper le reste. */
+.st-key-cl_topbar > div:has(.st-key-cl_topbar_right) {
+  flex: 0 0 auto;
+  width: auto;
 }
 
 /* Sidebar repliée : le bouton d'expansion occupe le coin gauche. */
@@ -411,9 +428,36 @@ body:has([data-testid="stExpandSidebarButton"]) .st-key-cl_topbar {
   padding-left: 68px;
 }
 
+/* Zone 2 + zone 3, alignées à droite : 24 px entre le groupe d'actions et le
+   profil, la barre restant maîtresse de la répartition. */
+.st-key-cl_topbar_right {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  width: auto;
+  min-width: 0;
+  gap: 1.5rem;
+}
+
+/* Streamlit intercale un conteneur de colonne autour de chaque bloc : on le
+   laisse se dimensionner sur son contenu pour garder une seule ligne. */
+.st-key-cl_topbar_right > div {
+  flex: 0 0 auto;
+  width: auto;
+}
+
+/* Alertes et Aide forment le groupe d'actions, aligné à droite. */
 .st-key-cl_topbar_actions {
-  margin-left: auto;
-  gap: 0.15rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  width: auto;
+  gap: 1.5rem;
   flex-wrap: nowrap;
 }
 
@@ -422,6 +466,7 @@ body:has([data-testid="stExpandSidebarButton"]) .st-key-cl_topbar {
   align-items: center;
   gap: 9px;
   min-width: 0;
+  max-width: 100%;
   white-space: nowrap;
   overflow: hidden;
 }
@@ -480,6 +525,7 @@ body:has([data-testid="stExpandSidebarButton"]) .st-key-cl_topbar {
 
 /* Profil : pastille d'initiales + nom */
 .st-key-cl_profile {
+  flex: 0 0 auto;
   gap: 0.35rem;
   padding: 0.15rem 0.2rem;
   border-radius: 10px;
@@ -632,19 +678,62 @@ body:has([data-testid="stDialog"]) [data-testid="stPopoverBody"] {
   color: var(--cl-green);
 }
 
-@media (max-width: 780px) {
-  .st-key-cl_topbar {
-    padding-left: 66px;
-    padding-right: 12px;
-  }
-
+/* Écrans intermédiaires : la marque cède la place au nom de la page et les
+   espacements se resserrent progressivement. */
+@media (max-width: 950px) {
   .cl-topbar__brand,
   .cl-topbar__sep {
     display: none;
   }
 
+  .st-key-cl_topbar_right,
+  .st-key-cl_topbar_actions {
+    gap: 1rem;
+  }
+
+  .st-key-cl_topbar_actions [data-testid="stPopover"] button {
+    padding-left: 0.45rem;
+    padding-right: 0.45rem;
+  }
+}
+
+@media (max-width: 780px) {
+  .st-key-cl_topbar {
+    gap: 0.75rem;
+    padding-left: 66px;
+    padding-right: 12px;
+  }
+
+  .st-key-cl_topbar_right {
+    gap: 0.75rem;
+  }
+
+  .st-key-cl_topbar_actions {
+    gap: 0.5rem;
+  }
+
   .cl-topbar__page {
     font-size: 0.85rem;
+  }
+}
+
+/* Très petits écrans : les libellés d'action s'effacent, les icônes et le
+   profil restent accessibles ; le fil d'Ariane se tronque proprement. */
+@media (max-width: 560px) {
+  .st-key-cl_topbar_actions [data-testid="stPopover"] button p,
+  .st-key-cl_profile [data-testid="stPopover"] button p {
+    display: none;
+  }
+
+  .st-key-cl_topbar_actions [data-testid="stPopover"] button,
+  .st-key-cl_profile [data-testid="stPopover"] button {
+    padding-left: 0.35rem;
+    padding-right: 0.35rem;
+  }
+
+  .cl-topbar__page {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 
