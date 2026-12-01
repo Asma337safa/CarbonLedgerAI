@@ -1,0 +1,42 @@
+# Secrets locaux
+.env
+.streamlit/secrets.toml
+
+# Données et base
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environnements virtuels
+.venv/
+venv/
+env/
+
+# Rapports générés localement
+*.pdf
+!docs/**/*.pdf
+*.xlsx
+!assets/**/*.xlsx
+
+# Journaux locaux
+streamlit_*.log
+
+# Systèmes d'exploitation et éditeurs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
